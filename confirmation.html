@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed - BookMyShowcase</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BookMyShowcase</h1>
+</header>
+
+<main>
+  <section>
+    <h2>Booking Confirmed!</h2>
+    <p>Thank you for booking with us. Here are your details:</p>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Booking ID</th>
+        <td id="showId"></td>
+      </tr>
+      <tr>
+        <th>Name</th>
+        <td id="showName"></td>
+      </tr>
+      <tr>
+        <th>Event Type</th>
+        <td id="showEvent"></td>
+      </tr>
+<tr>
+  <th>Movie</th>
+  <td id="showMovie"></td>
+</tr>
+      <tr>
+        <th>Number of Tickets</th>
+        <td id="showTickets"></td>
+      </tr>
+      <tr>
+        <th>Total Cost</th>
+        <td id="showTotal"></td>
+      </tr>
+    </table>
+
+    <p><a href="index.html">Book Another Ticket</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 BookMyShowcase. All rights reserved.</p>
+</footer>
+
+<script>
+// Read the saved details and show them on this page
+document.getElementById("showId").innerHTML = localStorage.getItem("bookingId");
+document.getElementById("showName").innerHTML = localStorage.getItem("name");
+document.getElementById("showEvent").innerHTML = localStorage.getItem("event");
+document.getElementById("showTickets").innerHTML = localStorage.getItem("tickets");
+document.getElementById("showTotal").innerHTML = "Rs. " + localStorage.getItem("total");
+document.getElementById("showMovie").innerHTML = localStorage.getItem("movie");
+</script>
+
+</body>
+</html>

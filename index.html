@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookMyShowcase - Book Event Tickets</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>BookMyShowcase</h1>
+</header>
+
+<main>
+
+  <section id="movies">
+    <h2>Now Showing</h2>
+    <table>
+      <tr>
+        <td><a href="ramayana1.html" target="_blank"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNlj1o3NDWBG0G92rpzsnSLaT1L3gWEnOEUFgP0HKVAmsvenpkOFrFuy48&s=10" height="100" width="200" alt="Ramayana Part 1"></a></td>
+        <td><a href="jailer2.html" target="_blank"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjnzbgDEfJHQZqkpjy-5j_urvCxqDRaADmEPeSfAGNf4sUwGsGIyzdjqM&s=10" height="100" width="200" alt="Jailer 2"></a></td>
+        <td><a href="vishwambhara.html" target="_blank"><img src="https://cdn.district.in/movies-assets/images/cinema/Vishwambhar--384b4490-9ce7-11ef-8f07-af1853a5bdf2.jpg?im=Resize,width=400" height="100" width="200" alt="Vishwambhara"></a></td>
+      </tr>
+      <tr>
+        <td><a href="https://youtu.be/1zip1rNaNYs?si=rYHbxfeUjvb-7Qfm" target="_blank">View Trailer</a></td>
+        <td><a href="https://youtu.be/FW_PPcr1sPE?si=fVZ4bw22WJiaw3Ql" target="_blank">View Trailer</a></td>
+        <td><a href="https://youtu.be/5RcJKmrdDZg?si=_oIT8Z1wrwC8W6SA" target="_blank">View Trailer</a></td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="booking">
+    <h2>Book Your Tickets</h2>
+
+    <form>
+      <fieldset>
+        <legend>Booking Details</legend>
+
+        <table>
+          <tr>
+            <td><label for="name">Your Name:</label></td>
+            <td><input type="text" id="name" placeholder="Enter your name"></td>
+          </tr>
+
+          <tr>
+            <td><label for="eventType">Event Type:</label></td>
+            <td>
+              <select id="eventType" onchange="calculate()">
+                <option value="" data-price="0">-- Select Event --</option>
+                <option value="Movie" data-price="200">Movie - Rs. 200</option>
+                <option value="Concert" data-price="1500">Concert - Rs. 1500</option>
+                <option value="Sports" data-price="800">Sports - Rs. 800</option>
+                <option value="Comedy Show" data-price="500">Comedy Show - Rs. 500</option>
+              </select>
+            </td>
+          </tr>
+
+          <!-- NEW: movie list, hidden until "Movie" is selected -->
+          <tr id="movieRow" hidden>
+            <td><label for="movieName">Choose Movie:</label></td>
+            <td>
+              <select id="movieName">
+                <option value="">-- Select Movie --</option>
+                <option value="Ramayana Part 1">Ramayana Part 1</option>
+                <option value="Jailer 2">Jailer 2</option>
+                <option value="Vishwambhara">Vishwambhara</option>
+              </select>
+            </td>
+          </tr>
+
+          <tr>
+            <td><label for="tickets">Number of Tickets:</label></td>
+            <td><input type="number" id="tickets" min="1" max="10" value="1" onchange="calculate()"></td>
+          </tr>
+
+          <tr>
+            <td><label for="total">Total Cost (Rs.):</label></td>
+            <td><input type="text" id="total" value="0" readonly></td>
+          </tr>
+        </table>
+
+        <p>
+          <button type="button" onclick="bookNow()">Book Now</button>
+        </p>
+      </fieldset>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 BookMyShowcase. All rights reserved.</p>
+</footer>
+
+<script>
+// Calculates the total cost (price x tickets)
+function calculate() {
+  var select = document.getElementById("eventType");
+  var price = select.options[select.selectedIndex].getAttribute("data-price");
+  var tickets = document.getElementById("tickets").value;
+  document.getElementById("total").value = price * tickets;
+
+  // Show the movie list only when "Movie" is selected
+  if (select.value == "Movie") {
+    document.getElementById("movieRow").hidden = false;
+  } else {
+    document.getElementById("movieRow").hidden = true;
+    document.getElementById("movieName").selectedIndex = 0;
+  }
+}
+
+// Runs when the user clicks Book Now
+function bookNow() {
+  var name = document.getElementById("name").value;
+  var event = document.getElementById("eventType").value;
+  var movie = document.getElementById("movieName").value;
+  var tickets = document.getElementById("tickets").value;
+  var total = document.getElementById("total").value;
+
+  if (name == "" || event == "") {
+    alert("Please enter your name and choose an event.");
+    return;
+  }
+
+  // If the event is Movie, a movie must be chosen
+  if (event == "Movie" && movie == "") {
+    alert("Please choose a movie.");
+    return;
+  }
+
+  // For other events there is no movie, so show a dash
+  if (movie == "") {
+    movie = "-";
+  }
+
+  // Make a simple booking ID
+  var bookingId = "BMS" + Math.floor(Math.random() * 90000 + 10000);
+
+  // Save the details so the next page can read them
+  localStorage.setItem("bookingId", bookingId);
+  localStorage.setItem("name", name);
+  localStorage.setItem("event", event);
+  localStorage.setItem("movie", movie);
+  localStorage.setItem("tickets", tickets);
+  localStorage.setItem("total", total);
+
+  // Redirect to the confirmation page
+  window.location.href = "confirmation.html";
+}
+</script>
+
+</body>
+</html>

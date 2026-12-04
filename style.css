@@ -1,0 +1,335 @@
+/* =========================================================
+   BookMyShowcase - style.css
+   Works for BOTH index.html and confirmation.html
+   No changes needed in your HTML except one <link> line.
+   ========================================================= */
+
+/* Font (needs internet). If it can't load, the browser uses a normal font. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap");
+
+/* ---------- 1. COLOURS (change them here and the whole site changes) ---------- */
+:root {
+  --navy: #1b1b3a;       /* header, footer, text */
+  --yellow: #ffc93c;     /* your original yellow idea, now a ticket-gold */
+  --page: #f4f3f8;       /* page background */
+  --white: #ffffff;      /* cards and form box */
+  --muted: #5a5a72;      /* small grey text */
+  --line: #d9d7e5;       /* thin borders */
+}
+
+/* ---------- 2. BASIC RESET ---------- */
+* {
+  box-sizing: border-box;   /* padding no longer makes boxes bigger */
+}
+
+body {
+  margin: 0;
+  font-family: "Archivo", "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--navy);
+  background: var(--page);
+
+  /* keeps the footer at the bottom even on short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 3. HEADER (the cinema marquee) ---------- */
+header {
+  background: var(--navy);
+  text-align: center;
+  padding: 28px 16px 22px;
+  border-bottom: 10px dotted var(--yellow);   /* looks like marquee bulbs */
+}
+
+header h1 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(1.9rem, 5vw, 3rem);   /* grows/shrinks with screen size */
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 4. MAIN AREA ---------- */
+main {
+  flex: 1;                  /* pushes footer down */
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+section {
+  margin-bottom: 28px;
+}
+
+h2 {
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 6px solid var(--yellow);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+hr {
+  border: 0;
+  border-top: 2px dashed var(--line);
+  margin: 36px 0;
+}
+
+a {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+a:hover {
+  color: #8a5b00;
+}
+
+/* ---------- 5. NOW SHOWING (movie posters) ---------- */
+#movies table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 14px 6px;
+  margin: 0 -14px;          /* lines the posters up with the heading */
+}
+
+#movies td {
+  width: 33.33%;
+  text-align: center;
+  vertical-align: top;
+}
+
+#movies img {
+  display: block;
+  width: 100%;
+  height: 280px;            /* replaces the squashed 200x100 size */
+  object-fit: cover;        /* crops nicely instead of stretching */
+  border-radius: 10px;
+  border: 3px solid var(--white);
+  box-shadow: 0 4px 14px rgba(27, 27, 58, 0.25);
+}
+
+#movies td a[href^="http"] {   /* the "View Trailer" links */
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+#movies td a[href^="http"]:hover {
+  background: var(--navy);
+  color: var(--yellow);
+}
+
+/* ---------- 6. BOOKING FORM ---------- */
+fieldset {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  padding: 22px 24px 26px;
+  margin: 0;
+}
+
+legend {
+  padding: 4px 14px;
+  background: var(--navy);
+  color: var(--yellow);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+#booking table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#booking td {
+  padding: 10px 6px;
+  vertical-align: middle;
+}
+
+#booking td:first-child {
+  width: 40%;
+  font-weight: 700;
+}
+
+label {
+  display: inline-block;
+}
+
+input,
+select,
+button {
+  font-family: inherit;     /* use the same font as the page */
+  font-size: 1rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 4px rgba(255, 201, 60, 0.6);
+}
+
+/* the Total Cost box: looks different because the user can't type in it */
+#total {
+  background: #fff6d9;
+  border: 2px dashed var(--navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* ---------- 7. BUTTONS ---------- */
+button,
+section > p > a {           /* "Book Now" and the "Book Another Ticket" link */
+  display: inline-block;
+  padding: 12px 28px;
+  background: var(--yellow);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+button:hover,
+section > p > a:hover {
+  background: var(--navy);
+  color: var(--yellow);
+}
+
+/* keyboard users (Tab key) see a clear outline */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+
+/* ---------- 8. CONFIRMATION PAGE (looks like a ticket) ---------- */
+table[border="1"] {
+  width: 100%;
+  max-width: 520px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--white);
+  border-top: 10px solid var(--yellow);
+  border-bottom: 2px solid var(--navy);
+  border-left: 2px dashed var(--navy);
+  border-right: 2px dashed var(--navy);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 8px 0 20px;
+}
+
+table[border="1"] th,
+table[border="1"] td {
+  border: 0;                               /* removes the old HTML border */
+  border-bottom: 2px dashed var(--line);
+  padding: 14px 20px;
+  text-align: left;
+}
+
+table[border="1"] tr:last-child th,
+table[border="1"] tr:last-child td {
+  border-bottom: 0;
+}
+
+table[border="1"] th {
+  width: 45%;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+table[border="1"] td {
+  font-weight: 700;
+}
+
+#showId {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+
+#showTotal {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ---------- 9. FOOTER ---------- */
+footer {
+  background: var(--navy);
+  color: #c9c7dc;
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- 10. PHONES AND SMALL SCREENS ---------- */
+@media (max-width: 600px) {
+
+  /* posters scroll sideways instead of getting tiny */
+  #movies table {
+    display: block;
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  #movies td {
+    min-width: 170px;
+  }
+
+  /* form rows stack: label on top, box below */
+  #booking tr,
+  #booking td {
+    display: block;
+    width: 100%;
+  }
+
+  #booking td:first-child {
+    width: 100%;
+    padding-bottom: 0;
+  }
+
+  fieldset {
+    padding: 16px;
+  }
+}
+
+/* people who turn off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- 11. HIDDEN ITEMS ---------- */
+/* makes sure anything with the "hidden" attribute (like the movie list) stays hidden */
+[hidden] {
+  display: none !important;
+}
